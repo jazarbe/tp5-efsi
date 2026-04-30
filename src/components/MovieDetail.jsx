@@ -1,15 +1,23 @@
 import './MovieDetail.css'
 
 const MovieDetail = ({ movie }) => {
-  const director = movie.director || movie.directorName || 'Unknown'
-  const cast = movie.cast || movie.actors || movie.starring || movie.main_cast || []
+  const director = movie.director || 'Unknown'
+  const cast = movie.cast || movie.actors || []
   const year = movie.year || movie.releaseYear || movie.released
-  const rating = movie.rating || movie.score
+  const rating = movie.ratings || movie.score
   const plot = movie.description || movie.overview || movie.plot || movie.synopsis || 'No description available'
 
   return (
     <div className="movie-detail">
       <h3 className="detail-title">{movie.title || movie.name || 'Movie details'}</h3>
+      <p>
+        <strong>Type: </strong>
+        {movie.type || 'Unknown'}
+      </p>
+      <p>
+        <strong>Genre:</strong>{' '}
+        {Array.isArray(movie.genre) ? movie.genre.join(', ') : movie.genre || 'Unknown'}
+      </p>
       <p>
         <strong>Director:</strong> {director}
       </p>
@@ -24,7 +32,7 @@ const MovieDetail = ({ movie }) => {
       )}
       {rating && (
         <p>
-          <strong>Rating:</strong> {rating}
+          <strong>Rating:</strong> {rating[0]?.value || 'N/A'}
         </p>
       )}
       <p className="detail-description">{plot}</p>

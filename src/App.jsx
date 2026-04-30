@@ -7,7 +7,6 @@ import Loader from './components/Loader'
 
 function App() {
   const [movies, setMovies] = useState([])
-  const [poster, setPoster] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -21,9 +20,9 @@ function App() {
 
   return (
     <>
-      <SearchBar setMovies={setMovies} setPoster={setPoster} showError={showError} showLoading={showLoading} />
+      <SearchBar setMovies={setMovies} showError={showError} showLoading={showLoading} />
       <Loader loading={loading} />
-      <MovieList movies={movies} poster={poster} />
+      <MovieList movies={movies}/>
       <ErrorMessage error={error} />
     </>
   )
