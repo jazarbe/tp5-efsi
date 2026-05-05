@@ -1,0 +1,12 @@
+.movie-list {
+  align-self: center;
+  display: grid;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  padding: 1rem;
+  box-sizing: border-box;
+  align-items: center;
+}

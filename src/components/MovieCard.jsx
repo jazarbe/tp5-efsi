@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import './MovieCard.css';
-import MovieDetail from './MovieDetail';
+import MovieDetails from './MovieDetails';
 
 const MovieCard = ({ movie }) => {
   const [flipped, setFlipped] = useState(false);
 
-  const title = movie.title || 'Untitled';
+  const title = movie.Title || 'Untitled';
 
   const handleToggle = () => {
     setFlipped((prev) => !prev);
@@ -27,8 +27,8 @@ const MovieCard = ({ movie }) => {
     >
       <div className="card-inner">
         <div className="card-front">
-          {movie.poster ? (
-            <img src={movie.poster} alt={title} className="card-poster" />
+          {movie.Poster ? (
+            <img src={movie.Poster} alt={title} className="card-poster" />
           ) : (
             <div className="poster-placeholder">No poster</div>
           )}
@@ -40,7 +40,7 @@ const MovieCard = ({ movie }) => {
 
         <div className="card-back">
           <h2 className="card-title">{title}</h2>
-          <MovieDetail movie={movie} />
+          <MovieDetails movie={movie} />
           <span className="card-hint">Tap again to return</span>
         </div>
       </div>
