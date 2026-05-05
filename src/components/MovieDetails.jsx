@@ -19,8 +19,7 @@ const MovieDetails = ({ movie }) => {
 
     fetchData();
   }, [movie.imdbID]);
-
-  const type = movieData?.Type || 'Unknown'
+  
   const genre = movieData?.Genre || 'Unknown'
   const director = movieData?.Director || 'Unknown'
   const cast = movieData?.Actors || []
@@ -33,10 +32,6 @@ const MovieDetails = ({ movie }) => {
 
   return (
     <div className="movie-detail">
-      <p>
-        <strong>Type: </strong>
-        {type}
-      </p>
       <p>
         <strong>Genre:</strong>{' '}
         {Array.isArray(genre) ? genre.join(', ') : genre || 'Unknown'}

@@ -6,6 +6,7 @@ const MovieCard = ({ movie }) => {
   const [flipped, setFlipped] = useState(false);
 
   const title = movie.Title || 'Untitled';
+  const type = movie.Type || 'Unknown';
 
   const handleToggle = () => {
     setFlipped((prev) => !prev);
@@ -34,6 +35,10 @@ const MovieCard = ({ movie }) => {
           )}
           <div className="card-front-content">
             <h2 className="card-title">{title}</h2>
+            <p>
+              <strong>Type: </strong>
+              {type}
+            </p>
             <span className="card-hint">Tap to see details</span>
           </div>
         </div>
